@@ -83,7 +83,7 @@ export const steps: Step[] = [
     failText: "Bilmiyorum, sonra netleştireceğim.",
     choices: [
       { value: "dGPU", label: "Ayrı GPU var (sağ üstte büyük çip + 1R0 bobinler)", tone: "neutral" },
-      { value: "UMA", label: "Ayrı GPU yok / emin değilim", tone: "neutral" },
+      { value: "UMA", label: "Ayrı GPU yok (UMA / entegre grafik)", tone: "neutral" },
       { value: "unknown", label: "Bilmiyorum", tone: "neutral" },
     ],
     next: "p0-visual",
