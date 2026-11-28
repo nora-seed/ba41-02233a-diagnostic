@@ -32,9 +32,9 @@ function confidenceClass(confidence: Diagnosis["confidence"]): string {
 function buildReport(progress: Progress, diagnoses: Diagnosis[]): string {
   const stats = progressStats(progress);
   const lines: string[] = [
-    "BA41-02233A Kart Doktoru — Teşhis raporu",
+    "BA41-02243A Kart Doktoru — Teşhis raporu",
     `Tarih: ${new Date(progress.updatedAt).toLocaleString("tr-TR")}`,
-    "Kart: Samsung NP530U4E / BA41-02233A (Miranda14-EXT)",
+    "Kart: Samsung NP270E5E / BA41-02243A (Lampard N14X Rev 1.0)",
     `Varyant: ${VARIANT_LABELS[progress.variant]}`,
     `İlerleme: ${stats.percent}% (${stats.passed} geçildi, ${stats.failed} takıldı, ${stats.skipped} atlandı)`,
     "",
@@ -210,7 +210,7 @@ export function DiagnosisView({
       <div className="result-view__summary">
         <div>
           <span>Kart</span>
-          <strong>NP530U4E · BA41-02233A</strong>
+          <strong>NP270E5E · BA41-02243A</strong>
         </div>
         <div>
           <span>Varyant</span>

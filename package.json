@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Samsung NP530U4E (BA41-02233A / Miranda14-EXT) icin adim adim anakart teshis rehberi",
+  "description": "Samsung NP270E5E (BA41-02243A / Lampard N14X) icin adim adim anakart teshis rehberi",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:content": "vitest run src/data/content.test.ts",
-    "assets": "node scripts/make-images.mjs"
+    "assets": "node --max-old-space-size=3072 scripts/make-images.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
@@ -25,6 +25,7 @@
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.6.0",
     "jimp": "^1.6.0",
+    "jpeg-js": "^0.4.4",
     "jsdom": "^26.1.0",
     "typescript": "^5.8.3",
     "vite": "^7.0.0",

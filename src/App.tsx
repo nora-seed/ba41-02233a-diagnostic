@@ -118,7 +118,7 @@ export default function App() {
           </span>
           <span className="brand__text">
             <strong>Kart Doktoru</strong>
-            <small>BA41-02233A · NP530U4E</small>
+            <small>BA41-02243A · NP270E5E</small>
           </span>
         </button>
 
@@ -291,9 +291,9 @@ export default function App() {
       )}
 
       <footer className="footer">
-        <span>BA41-02233A Kart Doktoru</span>
+        <span>BA41-02243A Kart Doktoru</span>
         <span>
-          Eğitim amaçlı teşhis rehberi · Görseller halka açık ilanlardan
+          Eğitim amaçlı teşhis rehberi · Görseller kullanıcının kendi kartından
         </span>
         <button type="button" onClick={() => setGlossaryOpen(true)}>
           Sözlük

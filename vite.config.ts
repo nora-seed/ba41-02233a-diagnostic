@@ -10,10 +10,10 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg", "icons/*.png", "images/*.webp"],
       manifest: {
-        name: "BA41-02233A Kart Doktoru",
+        name: "BA41-02243A Kart Doktoru",
         short_name: "Kart Doktoru",
         description:
-          "Samsung NP530U4E / BA41-02233A anakart için adım adım, ölçüm tabanlı arıza teşhis rehberi.",
+          "Samsung NP270E5E / BA41-02243A anakart için adım adım, ölçüm tabanlı arıza teşhis rehberi.",
         lang: "tr",
         dir: "ltr",
         theme_color: "#0a1220",

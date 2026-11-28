@@ -185,7 +185,7 @@ export const glossary: GlossaryTerm[] = [
     term: "BGA",
     short: "Alt yüzeyinde küçük lehim topları olan çip.",
     detail:
-      "CPU, PCH ve GPU genelde BGA'dır. Sökülüp takılması özel istasyon ve deneyim ister; bu rehberde ana akış BGA sökme içermez.",
+      "PCH ve GPU bu kartta BGA'dır; CPU ise soketlidir (PGA). BGA sökme özel istasyon ve deneyim ister; bu rehberde ana akış BGA sökme içermez.",
     category: "Parça",
   },
   {

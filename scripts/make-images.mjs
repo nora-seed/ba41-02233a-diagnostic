@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import jpeg from "jpeg-js";
 import { Jimp, loadFont } from "jimp";
 import { SANS_16_WHITE, SANS_32_WHITE, SANS_64_WHITE } from "jimp/fonts";
 
@@ -119,24 +120,92 @@ async function drawIcon(size, contentScale) {
   return image;
 }
 
-// Board photos: keep the originals, produce web-friendly copies.
-const top = await Jimp.read(resolve(sources, "board-top.jpg"));
+// Board photos: the user's own 48 MP JPEGs (8064×6048). Jimp's default
+// decoder runs out of memory at this size, so decode with jpeg-js and
+// box-downscale to the web size before handing the pixels to Jimp.
+function decodeBoard(name) {
+  const buf = readFileSync(resolve(sources, name));
+  return jpeg.decode(buf, {
+    maxMemoryUsageInMB: 3072,
+    useTArray: true,
+    formatAsRGBA: true,
+  });
+}
+
+function boxDownscale(raw, width, height) {
+  const out = Buffer.alloc(width * height * 4);
+  const sx = raw.width / width;
+  const sy = raw.height / height;
+  for (let y = 0; y < height; y += 1) {
+    const y0 = Math.floor(y * sy);
+    const y1 = Math.max(y0 + 1, Math.floor((y + 1) * sy));
+    for (let x = 0; x < width; x += 1) {
+      const x0 = Math.floor(x * sx);
+      const x1 = Math.max(x0 + 1, Math.floor((x + 1) * sx));
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let n = 0;
+      for (let yy = y0; yy < y1; yy += 1) {
+        let si = (yy * raw.width + x0) * 4;
+        for (let xx = x0; xx < x1; xx += 1) {
+          r += raw.data[si];
+          g += raw.data[si + 1];
+          b += raw.data[si + 2];
+          si += 4;
+          n += 1;
+        }
+      }
+      const di = (y * width + x) * 4;
+      out[di] = Math.round(r / n);
+      out[di + 1] = Math.round(g / n);
+      out[di + 2] = Math.round(b / n);
+      out[di + 3] = 255;
+    }
+  }
+  return out;
+}
+
+function cropBoard(raw, x, y, width, height) {
+  const out = Buffer.alloc(width * height * 4);
+  for (let j = 0; j < height; j += 1) {
+    const si = ((y + j) * raw.width + x) * 4;
+    out.set(raw.data.subarray(si, si + width * 4), j * width * 4);
+  }
+  return out;
+}
+
+let board1 = decodeBoard("board-user-1.jpeg");
+const top = new Jimp({
+  width: 1400,
+  height: 1050,
+  data: boxDownscale(board1, 1400, 1050),
+});
 await top.write(resolve(temp, "board-top.png"));
 
-run("dwebp", [
-  resolve(sources, "board-bottom.webp"),
-  "-o",
-  resolve(temp, "board-bottom.png"),
-]);
-const bottom = await Jimp.read(resolve(temp, "board-bottom.png"));
+const vrmRaw = cropBoard(board1, 3600, 1800, 2600, 1500);
+const vrm = new Jimp({
+  width: 1200,
+  height: 692,
+  data: boxDownscale(
+    { width: 2600, height: 1500, data: vrmRaw },
+    1200,
+    692,
+  ),
+});
+await vrm.write(resolve(temp, "board-vrm.png"));
+board1 = null;
+
+const board2 = decodeBoard("board-user-2.jpeg");
+const bottom = new Jimp({
+  width: 1400,
+  height: 1050,
+  data: boxDownscale(board2, 1400, 1050),
+});
 await bottom.write(resolve(temp, "board-bottom.png"));
 
-const vrm = bottom.clone().crop({ x: 230, y: 430, w: 480, h: 330 });
-vrm.scale(2);
-await vrm.write(resolve(temp, "board-vrm.png"));
-
 run("cwebp", ["-quiet", "-q", "84", resolve(temp, "board-top.png"), "-o", resolve(images, "board-top.webp")]);
-run("cwebp", ["-quiet", "-q", "82", resolve(temp, "board-bottom.png"), "-o", resolve(images, "board-bottom.webp")]);
+run("cwebp", ["-quiet", "-q", "84", resolve(temp, "board-bottom.png"), "-o", resolve(images, "board-bottom.webp")]);
 run("cwebp", ["-quiet", "-q", "86", resolve(temp, "board-vrm.png"), "-o", resolve(images, "board-vrm.webp")]);
 
 const icon512 = await drawIcon(512, 1);

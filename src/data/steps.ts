@@ -75,14 +75,14 @@ export const steps: Step[] = [
     kind: "choice",
     analogy:
       "Doktorun röntgen çekmeden önce 'hangi bacağın ağrıyor?' diye sorması gibi.",
-    why: "BA41-02233A'nın hem ayrı AMD GPU'lu hem UMA (entegre grafik) varyantları var. Ayrı GPU varsa GPU raylarını da kontrol edeceğiz; yoksa o adımları atlayacağız.",
-    where: "Kartın üst yüzü, sağ üstteki büyük çip.",
-    how: "Sağ üstteki büyük BGA çipin çevresinde 1R0 yazan bobinler varsa büyük ihtimalle ayrı GPU vardır. Sadece tek büyük çip (CPU) ve yanında küçük PCH varsa UMA kabul et. Emin değilsen 'Bilmiyorum' seç; GPU adımında tekrar bakacağız.",
+    why: "BA41-02243A'nın ayrı NVIDIA GPU'lu (GeForce 710M) ve UMA (entegre grafik) varyantları olabilir. Ayrı GPU varsa GPU raylarını da kontrol edeceğiz; yoksa o adımları atlayacağız.",
+    where: "Kartın üst yüzü, GPU yazan gümüş kalkan.",
+    how: "Üst yüzde 'GPU' yazan gümüş kalkan ve çevresinde bobinler varsa ayrı GPU vardır. Sadece CPU soğutucusu ve PCH görünüyorsa UMA kabul et. Emin değilsen 'Bilmiyorum' seç; GPU adımında tekrar bakacağız.",
     expected: "Kart varyantı seçilmiş olacak.",
     passText: "Varyantı kaydettim.",
     failText: "Bilmiyorum, sonra netleştireceğim.",
     choices: [
-      { value: "dGPU", label: "Ayrı GPU var (sağ üstte büyük çip + 1R0 bobinler)", tone: "neutral" },
+      { value: "dGPU", label: "Ayrı GPU var (GPU yazan gümüş kalkan)", tone: "neutral" },
       { value: "UMA", label: "Ayrı GPU yok (UMA / entegre grafik)", tone: "neutral" },
       { value: "unknown", label: "Bilmiyorum", tone: "neutral" },
     ],
@@ -129,7 +129,7 @@ export const steps: Step[] = [
     failText: "Adaptör voltajı düşük/yok.",
     safety: "Adaptörü prize takarken ıslak zeminde olma. Ucu kısa devre ettirme.",
     expert:
-      "Samsung 530U4E adaptörü genelde 19V / 3.15A. Yüksüz 19.0V, yükte 18.8V civarı normaldir.",
+      "NP270E5E adaptörü genelde 19V / 3.15A (bazı varyantlarda 19V / 2.1A). Yüksüz 19.0V, yükte 18.8V civarı normaldir.",
     measurementIds: ["adapterV"],
     markerIds: ["m-dc"],
     next: "p1-jack",
@@ -143,7 +143,7 @@ export const steps: Step[] = [
     kind: "measure",
     analogy:
       "Su vanadan geliyor ama bahçe hortumunda delik varsa çiçekler susuz kalır.",
-    why: "NP530U4E'de DC jak ayrı bir küçük kart/kablo üzerinden gelir. Kablo veya jak oksitlenirse voltaj düşer, kart açılmaz.",
+    why: "NP270E5E'de DC jak, ince bir kabloyla anakarttaki beyaz konnektöre gelir. Kablo veya jak oksitlenirse voltaj düşer, kart açılmaz.",
     where: "DC jak kablosunun anakart tarafındaki konnektörü (sol kenar).",
     how: "Adaptör takılıyken kabloyu hafifçe oynat ve konnektörün metal pinlerinden voltajı oku. Aynı anda kabloyu bükerek değişimi izle.",
     expected: "18.3 – 19.4 V, oynatınca düşmüyor.",
@@ -232,7 +232,7 @@ export const steps: Step[] = [
     analogy:
       "CPU bir fabrika gibi çok enerji çeker; bu yüzden hattın direnci zaten düşüktür. Ama sıfır direnç, fabrikanın içinde kısa devre var demektir.",
     why: "VCORE kısa devresi CPU veya VRM arızasıdır. Bu durumda kart genelde kurtarılamaz; ama ölçümle ayırt etmek gerekir.",
-    where: "CPU çevresindeki büyük bobinler veya CPU altındaki kondansatörler.",
+    where: "Üst yüzde, CPU'nun hemen üstündeki R39 bobinlerinin lehim ayağı veya yakınındaki MLCC kondansatör ucu.",
     how: "Kart güçsüz. Diyot modu, siyah uç GND, kırmızı uç VCORE bobininin çıkışı. Değeri gir.",
     expected: "0.02 – 0.30 V (düşük değer normal).",
     passText: "VCORE değeri normal.",
@@ -241,7 +241,7 @@ export const steps: Step[] = [
     expert:
       "VCORE diyot değeri 0.05–0.15V arası çok normaldir. 0.000V ise CPU veya VRM MOSFET'i kısa devredir.",
     measurementIds: ["diodeVcore"],
-    markerIds: ["m-cpu-vrm", "m-vrm-cap"],
+    markerIds: ["m-cpu-vrm", "m-vrm-coil"],
     next: "p1-psu",
     onFail: "b-short-vcore",
   }),
@@ -321,7 +321,7 @@ export const steps: Step[] = [
     analogy:
       "Kapı zili gibi: basınca elektrik akmalı, bırakınca kesilmeli. Sürekli basılı kalmış zil, kartı sürekli kapatır.",
     why: "Buton veya FPC arızalıysa kart hiç tetiklenmez ya da tetiklenip hemen kapanır. Fan döngüsünün basit ama sık nedeni budur.",
-    where: "Power butonu FPC konnektörü (alt ortadaki uzun konnektör).",
+    where: "Üst yüz sol üstteki 9 pinli beyaz konnektör veya buton FPC'si. Boardview yok; kabloyu takip ederek doğrula.",
     how: "Adaptör bağlı. Buton boşta voltajı ölç, sonra butonu basılı tutarken aynı pinden tekrar ölç. İki değeri de gir.",
     expected: "Boşta 2.9–3.45V; basılıyken 0–0.35V.",
     passText: "Buton sinyali sağlıklı.",
@@ -449,7 +449,7 @@ export const steps: Step[] = [
     expert:
       "PCH rayı yoksa PWM enable, bobin lehimı ve kısa devre kontrolü yap. 1.05V hattı kısa devreyse kart korumaya geçer.",
     measurementIds: ["pch1v05"],
-    markerIds: ["m-gpu"],
+    markerIds: ["m-pch"],
     next: "p3-ddr",
     onFail: "b-no-pch",
   }),
@@ -462,16 +462,17 @@ export const steps: Step[] = [
     analogy:
       "RAM, kartın kısa süreli hafızasıdır. Elektriği yoksa CPU'nun eli boş kalır.",
     why: "DDR beslemesi yoksa POST başlamaz, fan dönse bile görüntü gelmez.",
-    where: "RAM slotu yanındaki bobin.",
-    how: "Kart tetiklenmişken DC voltaj, siyah uç GND, kırmızı uç DDR bobin çıkışı. Değeri gir.",
+    where: "Alt yüzde, CMOS yuvasının sağ üstündeki büyük gri bobin (DDR VDD) ve yanındaki 1R5R bobin.",
+    how: "Kart tetiklenmişken DC voltaj, siyah uç GND, kırmızı uç DDR bobininin lehim ayağı veya çıkış kondansatörü. Değeri gir.",
     expected: "1.28 – 1.575 V (DDR3/DDR3L).",
     passText: "DDR beslemesi var.",
     failText: "DDR beslemesi yok.",
-    safety: "RAM slotuna prob sokma; yanındaki bobinden ölç.",
+    safety: "RAM slotuna prob sokma; bobinin lehim ayağından veya çıkış kondansatöründen ölç.",
     expert:
       "DDR3 1.5V, DDR3L 1.35V. 1.5V görüyorsan modül de 1.5V DDR3 olmalı. Karışık modül kullanma.",
     measurementIds: ["ddrV"],
     markerIds: ["m-ddr-vrm"],
+    skippable: true,
     next: "p3-vtt",
     onFail: "b-no-ddr",
   }),
@@ -484,7 +485,7 @@ export const steps: Step[] = [
     analogy:
       "Otobüsün dönüş yolu gibi. Gidiş hattı (DDR) varsa dönüş hattı (VTT) da olmalı.",
     why: "VTT yoksa RAM sinyalleri sağlıklı çalışmaz; kart POST'a takılır.",
-    where: "RAM slotu yanındaki küçük bobin.",
+    where: "Alt yüzde, büyük DDR bobininin sol yanındaki siyah 1R5R bobin (VTT adayı).",
     how: "Kart tetiklenmişken DC voltaj, siyah uç GND, kırmızı uç VTT bobin çıkışı. Değeri gir.",
     expected: "0.68 – 0.82 V.",
     passText: "VTT var.",
@@ -494,6 +495,7 @@ export const steps: Step[] = [
       "VTT genelde DDR/2'dir. DDR 1.5V ise VTT 0.75V; DDR 1.35V ise VTT 0.675V.",
     measurementIds: ["vtt"],
     markerIds: ["m-ddr-vrm"],
+    skippable: true,
     next: "p3-vcore",
     onFail: "b-no-vtt",
   }),
@@ -506,12 +508,12 @@ export const steps: Step[] = [
     analogy:
       "CPU bir fabrika; VCORE onun elektrik hattı. Hat yoksa fabrika çalışmaz.",
     why: "VCORE yoksa CPU açılmaz, görüntü gelmez. VCORE varsa ama görüntü yoksa sorun BIOS/POST/GPU tarafına kayar.",
-    where: "Alt yüzdeki 4 bobin (1R0) veya CPU çevresindeki büyük bobinler.",
+    where: "Üst yüzde, CPU'nun hemen üstündeki R39 bobinleri veya VCORE yakın çekimi.",
     how: "Butona basıp kartı tetikle. DC voltaj, siyah uç GND, kırmızı uç bobin çıkışı. Değeri gir.",
     expected: "0.55 – 1.20 V (yüke göre).",
     passText: "VCORE var.",
     failText: "VCORE yok.",
-    safety: "Bobinin üst metal yüzeyi genelde çıplak lehimdir; probu kaydırmadan bastır.",
+    safety: "Bobinin üst metal yüzeyi genelde iletkendir; en güvenlisi lehim ayağıdır. Probu kaydırmadan bastır.",
     expert:
       "VCORE 0V ise VRM enable, PWM entegresi, MOSFET ve bobin lehimına bak. VCORE varken CPU ısınıyorsa kısa devre olabilir.",
     measurementIds: ["vcore"],
@@ -549,8 +551,8 @@ export const steps: Step[] = [
     kind: "measure",
     analogy:
       "Ayrı bir grafik kartı, kartın içindeki ikinci fabrika gibidir. Elektriği yoksa görüntü üretemez.",
-    why: "NP530U4E'nin bazı varyantlarında ayrı AMD GPU var. GPU veya VRAM rayı yoksa görüntü gelmez, kart POST'a takılır.",
-    where: "GPU çevresindeki 1R0 bobinler ve VRAM yongaları yanındaki bobin.",
+    why: "Bu kartta NVIDIA GeForce 710M ayrı GPU olarak durur. GPU veya VRAM rayı yoksa görüntü gelmez, kart POST'a takılır.",
+    where: "GPU yazan gümüş kalkanın çevresindeki bobinler ve VRAM yongaları yanındaki bobin.",
     how: "Kart tetiklenmişken GPU VCORE ve GPU VRAM bobinlerini ölç. İki değeri de gir. Kartında ayrı GPU yoksa bu adımı atla.",
     expected: "GPU 0.75–1.15V; VRAM 1.28–1.575V.",
     passText: "GPU rayları normal.",
@@ -559,7 +561,7 @@ export const steps: Step[] = [
     expert:
       "GPU 0V ise GPU VRM enable ve GPU kısa devresine bak. GPU BGA arızası, kart değişimini gerektirir.",
     measurementIds: ["gpuV", "gpuVram"],
-    markerIds: ["m-gpu-vrm"],
+    markerIds: ["m-gpu"],
     skipIfUMA: true,
     skippable: true,
     next: "p4-bios",
@@ -574,7 +576,7 @@ export const steps: Step[] = [
     analogy:
       "BIOS, kartın açılış tarifesidir. Tarife okunamazsa aşçı (CPU) ne yapacağını bilemez.",
     why: "BIOS çipi 3.3V almıyorsa kart POST'a başlayamaz. Samsung'larda BIOS bozulması da fan döngüsü yapar.",
-    where: "SATA portunun solundaki 8 bacaklı çip; 8. bacak (nokta karşısı) VCC.",
+    where: "Alt yüzde, kartın sol üstündeki 8 bacaklı çip; 8. bacak (nokta karşısı) VCC.",
     how: "Adaptör bağlı, kart kapalı. DC voltaj, siyah uç GND, kırmızı uç BIOS 8. bacak. Değeri gir.",
     expected: "3.15 – 3.45 V.",
     passText: "BIOS beslemesi var.",
@@ -663,7 +665,7 @@ export const steps: Step[] = [
     safety:
       "BIOS'u sökmeden önce mutlaka dump al. CH341A yoksa bu adımı tamirciye bırak.",
     expert:
-      "Bu kartta CPU, PCH ve GPU lehimli. BGA rework deneyimi yoksa kart değişimi daha ekonomik olabilir.",
+      "Bu kartta CPU soketlidir (PGA); PCH ve GPU lehimlidir. BGA rework deneyimi yoksa kart değişimi daha ekonomik olabilir.",
     next: "result",
   }),
   s({
@@ -675,7 +677,7 @@ export const steps: Step[] = [
     analogy:
       "Sinema perdesine elektrik gelmiyorSA film oynasa da perde aydınlanmaz.",
     why: "Panel beslemesi yoksa görüntü karanlık kalır. Bu, kart POST yapıyor ama ekran yoksa ilk bakılacak yerdir.",
-    where: "LCD/eDP konnektörünün besleme pinleri (üst kenar).",
+    where: "Sol menteşe bölgesindeki geniş flat LCD/eDP konnektörü (fotoğrafta sol kenardaki 40 pinli FPC).",
     how: "Kart tetiklenmişken panel konnektöründe 3.3V ara. Pinout panel modeline göre değişir; kabloyu takmadan ölç.",
     expected: "3.10 – 3.50 V.",
     passText: "LCDVCC var.",
@@ -776,7 +778,7 @@ export const steps: Step[] = [
     kind: "action",
     branch: true,
     retryStepId: "p1-jack",
-    why: "NP530U4E'de jak ayrı kart/kablo üzerinden gelir; oynatınca voltaj düşmesi tipik oksit/kopukluk belirtisidir.",
+    why: "NP270E5E'de jak ince bir kabloyla gelir; oynatınca voltaj düşmesi tipik oksit/kopukluk belirtisidir.",
     where: "DC jak kartı ve kablo.",
     how: "Kabloyu iki ucundan süreklilik testine sok. Oynatırken direnç değişiyorsa kablo kopuktur. Jak kartını/ kabloyu değiştir.",
     expected: "Süreklilik stabil.",
@@ -858,7 +860,7 @@ export const steps: Step[] = [
     failText: "BGA rework gerekiyor.",
     safety: "CPU/GPU BGA sökmek deneyim ister; zorlama.",
     expert:
-      "Bu kartta CPU lehimli. VCORE kısa devresi çoğu zaman kart değişimi ile sonuçlanır.",
+      "Bu kartta CPU soketlidir (PGA); yine de VCORE kısa devresi çoğu zaman VRM/MOSFET kaynaklıdır ve kart değişimi ile sonuçlanabilir.",
     next: "p1-psu",
   }),
   s({
@@ -953,7 +955,7 @@ export const steps: Step[] = [
     failText: "Gelmedi.",
     safety: "EC bacaklarına rastgele kısa devre yapma.",
     expert:
-      "Bu kartta EC genelde ENE KB9012 ailesidir. EC firmware'i BIOS içinde olabilir; yanlış yazım kartı tuğlaya çevirir.",
+      "Bu kartta EC, fotoğrafta sağ üstteki kare SMSC çipidir. EC firmware'i BIOS içinde olabilir; yanlış yazım kartı tuğlaya çevirir.",
     next: "p2-cmos",
   }),
   s({

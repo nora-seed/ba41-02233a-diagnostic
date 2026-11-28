@@ -159,9 +159,9 @@ export function BoardMap({ step }: BoardMapProps) {
       )}
 
       <p className="board-map__disclaimer">
-        Fotoğraflar halka açık ürün ilanlarından alındı. Boardview olmadığı için
-        işaretler işlevsel konumu gösterir; küçük parça numaraları revizyona göre
-        değişebilir.
+        Fotoğraflar kullanıcının kendi kartından çekildi. Boardview olmadığı
+        için işaretler işlevsel/yaklaşık konumu gösterir; küçük parça numaraları
+        revizyona göre değişebilir.
       </p>
     </section>
   );

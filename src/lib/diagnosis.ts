@@ -347,7 +347,7 @@ export function diagnose(progress: Progress): Diagnosis[] {
       title: "DC jak veya güç kablosu",
       confidence: "orta",
       reason:
-        "Anakart girişinde 19V beklenen seviyede değil. NP530U4E'de jak ayrı kablo/kart üzerinden gelir; oynatınca voltaj düşmesi tipik oksit veya kopukluk belirtisidir.",
+        "Anakart girişinde 19V beklenen seviyede değil. NP270E5E'de jak ince bir kabloyla gelir; oynatınca voltaj düşmesi tipik oksit veya kopukluk belirtisidir.",
       action:
         "Kabloyu iki ucundan süreklilik testine sok ve oynatırken direnci izle. Jak kartını/kabloyu değiştir.",
       evidence: [evidence(progress, "jackV")],
